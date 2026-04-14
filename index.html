@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCCoE Art Circle — Where Creativity Finds its Circle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ══════════════════════════════════════════════════════
+       PCCOE ART CIRCLE — DESIGN SYSTEM
+    ══════════════════════════════════════════════════════ */
+    :root {
+      --ink:         #0A0A12;
+      --ink-2:       #13131E;
+      --ink-3:       #1C1C2E;
+      --ink-4:       #252538;
+      --gold:        #E8B84B;
+      --gold-2:      #F5CC6A;
+      --gold-3:      #C99A28;
+      --gold-glow:   rgba(232,184,75,0.18);
+      --ruby:        #C0392B;
+      --teal:        #1ABC9C;
+      --cream:       #FAF3E0;
+      --muted:       rgba(255,255,255,0.45);
+      --border:      rgba(232,184,75,0.18);
+      --card:        rgba(28,28,46,0.85);
+      --glass:       rgba(255,255,255,0.04);
+      --r:           18px;
+      --t:           0.3s cubic-bezier(.4,0,.2,1);
+      --shadow-lg:   0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    input, select, textarea { font-family: 'DM Sans', sans-serif; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-3); border-radius: 4px; }
+
+    /* ── NOISE TEXTURE ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ── ANIMATED STARS / BG BLOBS ─────────────────────── */
+    .bg-blobs {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(120px); opacity: 0.12;
+      animation: blobDrift 25s infinite ease-in-out;
+    }
+    .blob-1 { width: 700px; height: 700px; background: var(--gold); top: -200px; right: -150px; animation-delay: 0s; }
+    .blob-2 { width: 500px; height: 500px; background: #8B1A8B; bottom: -150px; left: -100px; animation-delay: -9s; }
+    .blob-3 { width: 350px; height: 350px; background: var(--teal); top: 45%; left: 55%; animation-delay: -17s; }
+    @keyframes blobDrift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(-40px, 30px) scale(1.05); }
+      66%      { transform: translate(30px,-40px) scale(0.95); }
+    }
+
+    /* ── NAVIGATION ────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,18,0.88);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      transition: var(--t);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 14px; }
+    .nav-logo-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;              /* keeps circular shape */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold) url('./frontend/images.jpg') center/cover no-repeat;
+    }
+
+    .nav-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;           /* shows FULL image */
+    }
+    .nav-title-wrap { line-height: 1.15; }
+    .nav-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .nav-sub { font-size: 0.6rem; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+
+    .nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+    .nav-links li a, .nav-links li button {
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem; font-weight: 500;
+      color: var(--muted);
+      border: none; background: transparent;
+      transition: var(--t);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-links li a:hover, .nav-links li button:hover { color: #fff; background: var(--glass); }
+    .nav-links li a.active { color: var(--gold); background: var(--gold-glow); }
+    .nav-cta {
+      background: var(--gold) !important; color: var(--ink) !important;
+      font-weight: 700 !important; border-radius: 10px !important;
+      padding: 0.4rem 1.1rem !important;
+    }
+    .nav-cta:hover { background: var(--gold-2) !important; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(232,184,75,0.3); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: transparent; border: none; padding: 4px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: var(--t); }
+
+    /* ── SPA PAGES ─────────────────────────────────────── */
+    .page { display: none; min-height: 100vh; padding-top: 68px; position: relative; z-index: 1; }
+    .page.active { display: block; animation: pageIn 0.45s ease forwards; }
+    @keyframes pageIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── LAYOUT HELPERS ────────────────────────────────── */
+    .section { padding: 5rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+    .section-sm { padding: 3rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+      background: var(--gold-glow); border: 1px solid rgba(232,184,75,0.3);
+      border-radius: 50px; padding: 0.28rem 1rem; margin-bottom: 1rem;
+      font-family: 'Space Mono', monospace;
+    }
+    .section-title { font-size: clamp(2rem,4vw,3.2rem); font-weight: 700; line-height: 1.15; }
+    .section-title span { color: var(--gold); font-style: italic; }
+    .section-desc { color: var(--muted); font-size: 1rem; margin-top: 0.8rem; max-width: 580px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .gold-rule { width: 50px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin: 1.2rem auto 0; }
+
+    /* ── BUTTONS ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.7rem 1.7rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.88rem; border: none;
+      transition: var(--t); cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,184,75,0.3); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+    .btn-outline:hover { background: var(--gold-glow); transform: translateY(-2px); }
+    .btn-glass { background: var(--glass); color: #fff; border: 1px solid var(--border); }
+    .btn-glass:hover { background: rgba(255,255,255,0.08); }
+    .btn-sm { padding: 0.4rem 1rem; font-size: 0.8rem; border-radius: 8px; }
+
+    /* ── CARDS ─────────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      backdrop-filter: blur(12px);
+      transition: var(--t);
+    }
+    .card:hover { border-color: rgba(232,184,75,0.4); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill,minmax(380px,1fr)); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 1.25rem; }
+
+    /* ── STATUS PILLS ──────────────────────────────────── */
+    .pill {
+      display: inline-block; padding: 0.2rem 0.75rem;
+      border-radius: 50px; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .pill-gold { background: rgba(232,184,75,0.15); color: var(--gold); border: 1px solid rgba(232,184,75,0.3); }
+    .pill-green { background: rgba(26,188,156,0.12); color: var(--teal); border: 1px solid rgba(26,188,156,0.3); }
+    .pill-red   { background: rgba(192,57,43,0.12); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+    .pill-blue  { background: rgba(52,152,219,0.12); color: #5dade2; border: 1px solid rgba(52,152,219,0.3); }
+    .pill-purple{ background: rgba(155,89,182,0.12); color: #c39bd3; border: 1px solid rgba(155,89,182,0.3); }
+
+    /* ── FILTER ROW ────────────────────────────────────── */
+    .filter-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: center; }
+    .filter-input {
+      flex: 1; min-width: 220px;
+      background: var(--ink-3); border: 1px solid var(--border);
+      border-radius: 10px; color: #fff; padding: 0.6rem 1rem;
+      font-size: 0.88rem; outline: none; transition: var(--t);
+    }
+    .filter-input:focus { border-color: var(--gold); }
+    .filter-select {
+      background: var(--ink-3); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--muted); padding: 0.6rem 1rem;
+      font-size: 0.85rem; outline: none; transition: var(--t);
+    }
+    .filter-select:focus { border-color: var(--gold); color: #fff; }
+
+    /* ══════════════════════════════════════════════════════
+       HERO PAGE
+    ══════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 8vw, 7.5rem); font-weight: 700;
+      line-height: 1.0; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem,2vw,1.2rem); color: var(--muted);
+      max-width: 620px; line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 4rem;
+      opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp 0.7s 1s forwards;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 700; color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.06em; }
+    .hero-divider { width: 1px; height: 50px; background: var(--border); align-self: center; }
+
+    /* Marquee strip */
+    .marquee-strip {
+      width: 100%; background: var(--gold); overflow: hidden;
+      padding: 0.6rem 0;
+    }
+    .marquee-inner {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-inner span {
+      font-family: 'Space Mono', monospace; font-size: 0.72rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+    .marquee-inner i { color: var(--ink-3); font-size: 0.6rem; margin: 0 -1rem; }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Clubs preview */
+    .clubs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 1rem;
+    }
+    .club-chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem 1rem;
+      text-align: center; transition: var(--t); cursor: default;
+    }
+    .club-chip:hover { border-color: var(--gold); background: var(--gold-glow); }
+    .club-chip i { font-size: 1.5rem; color: var(--gold); margin-bottom: 0.6rem; display: block; }
+    .club-chip span { font-size: 0.82rem; font-weight: 600; }
+
+    /* Recent Events snippet */
+    .home-events-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.2rem; }
+    .mini-event-card { padding: 1.4rem; }
+    .mini-event-card .ev-date {
+      font-family: 'Space Mono', monospace; font-size: 0.68rem;
+      color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem;
+    }
+    .mini-event-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .mini-event-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* Faculty spotlight */
+    .faculty-card {
+      display: flex; gap: 1.5rem; padding: 2rem;
+      align-items: center; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--r);
+      max-width: 680px; margin: 2rem auto 0;
+    }
+    .faculty-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--ink); flex-shrink: 0;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    }
+    .faculty-info h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+    .faculty-info .role { color: var(--gold); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.5rem; font-family: 'Space Mono', monospace; }
+    .faculty-info .contact { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; }
+    .faculty-info .contact a { color: var(--gold); }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ══════════════════════════════════════════════════════
+       ABOUT PAGE
+    ══════════════════════════════════════════════════════ */
+    .about-hero {
+      padding: 4rem 2.5rem 2rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .about-text h2 { font-size: clamp(2.2rem,4vw,3.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.96rem; }
+    .objectives-list { list-style: none; margin-top: 1.5rem; }
+    .objectives-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    }
+    .objectives-list li:last-child { border-bottom: none; }
+    .objectives-list li i { color: var(--gold); margin-top: 0.2rem; flex-shrink: 0; }
+    .about-visual {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .about-stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 1.5rem;
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .about-stat-icon {
+      width: 54px; height: 54px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .icon-gold { background: var(--gold-glow); color: var(--gold); border: 1px solid rgba(232,184,75,0.3); }
+    .icon-teal { background: rgba(26,188,156,0.1); color: var(--teal); border: 1px solid rgba(26,188,156,0.2); }
+    .icon-purple { background: rgba(155,89,182,0.1); color: #c39bd3; border: 1px solid rgba(155,89,182,0.2); }
+    .icon-blue { background: rgba(52,152,219,0.1); color: #5dade2; border: 1px solid rgba(52,152,219,0.2); }
+    .about-stat-card h3 { font-size: 2rem; color: #fff; line-height: 1; }
+    .about-stat-card p { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Mission / Vision strips */
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .mv-card { padding: 2rem; }
+    .mv-card h3 { font-size: 1.4rem; color: var(--gold); margin-bottom: 1rem; }
+    .mv-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+    /* ══════════════════════════════════════════════════════
+       MEMBERS PAGE
+    ══════════════════════════════════════════════════════ */
+    .member-card { padding: 1.6rem; }
+    .member-card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+    .member-avatar {
+      width: 54px; height: 54px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700;
+    }
+    .member-info h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .member-role { font-size: 0.75rem; color: var(--gold); font-weight: 600; letter-spacing: 0.05em; font-family: 'Space Mono', monospace; }
+    .member-dept { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .member-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+    .tag {
+      font-size: 0.7rem; padding: 0.2rem 0.6rem;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 50px; color: var(--muted);
+    }
+    .member-meta { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.8rem; }
+    .member-meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+    .member-meta-item i { color: var(--gold); width: 14px; }
+    .member-actions { display: flex; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+    /* Tab sections for Members */
+    .tab-strip {
+      display: flex; gap: 0.5rem; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0;
+    }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 0.88rem; font-weight: 600; padding: 0.6rem 1.2rem;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: var(--t);
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: pageIn 0.35s ease forwards; }
+
+    /* ══════════════════════════════════════════════════════
+       EVENTS PAGE
+    ══════════════════════════════════════════════════════ */
+    .event-card { padding: 1.8rem; position: relative; overflow: hidden; }
+    .event-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: var(--gold);
+    }
+    .event-card.upcoming::before { background: var(--teal); }
+    .event-card.completed::before { background: var(--muted); }
+    .event-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+    .event-title { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .event-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.8rem; }
+    .event-meta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .event-meta-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .event-meta-item i { color: var(--gold); }
+    .event-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .participant-count { font-size: 0.78rem; color: var(--muted); }
+    .participant-count strong { color: var(--gold); }
+
+    /* ══════════════════════════════════════════════════════
+       ACHIEVEMENTS PAGE
+    ══════════════════════════════════════════════════════ */
+    .achievement-card { padding: 1.6rem; }
+    .achievement-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--gold-glow); border: 1px solid rgba(232,184,75,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--gold); margin-bottom: 1rem;
+    }
+    .achievement-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .achievement-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+    .achievement-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .achievement-footer strong { color: var(--gold); }
+
+    /* ══════════════════════════════════════════════════════
+       GALLERY PAGE
+    ══════════════════════════════════════════════════════ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: var(--r); overflow: hidden; position: relative;
+      aspect-ratio: 4/3; cursor: pointer;
+      background: var(--ink-3); border: 1px solid var(--border);
+    }
+    .gallery-item-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--gold);
+      background: linear-gradient(135deg, var(--ink-3), var(--ink-4));
+      transition: var(--t);
+    }
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0; background: rgba(10,10,18,0.75);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; transition: var(--t); padding: 1.5rem; text-align: center;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .gallery-overlay p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ══════════════════════════════════════════════════════
+       CONTACT PAGE
+    ══════════════════════════════════════════════════════ */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start;
+    }
+    .contact-info h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: var(--gold-glow); border: 1px solid rgba(232,184,75,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1rem;
+    }
+    .contact-item h4 { font-size: 0.8rem; color: var(--gold); margin-bottom: 0.2rem; font-family: 'Space Mono', monospace; }
+    .contact-item p { font-size: 0.86rem; color: var(--muted); }
+
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 2rem; }
+    .contact-form h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; font-weight: 600; letter-spacing: 0.05em; }
+    .form-input, .form-textarea {
+      width: 100%; background: var(--ink-3); border: 1px solid var(--border);
+      border-radius: 10px; color: #fff; padding: 0.7rem 1rem;
+      font-size: 0.88rem; outline: none; transition: var(--t);
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Social links */
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass); color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: var(--t);
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+
+    /* ══════════════════════════════════════════════════════
+       ADMIN PAGE
+    ══════════════════════════════════════════════════════ */
+    .admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 68px); }
+    .admin-sidebar {
+      background: var(--ink-2); border-right: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+    }
+    .admin-sidebar h3 { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; font-family: 'Space Mono', monospace; padding: 0 0.5rem; }
+    .sidebar-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--muted); font-size: 0.86rem; font-weight: 500;
+      padding: 0.6rem 0.8rem; border-radius: 8px; margin-bottom: 0.25rem;
+      display: flex; align-items: center; gap: 8px; transition: var(--t);
+    }
+    .sidebar-btn:hover { color: #fff; background: var(--glass); }
+    .sidebar-btn.active { color: var(--gold); background: var(--gold-glow); }
+    .admin-main { padding: 2rem; overflow-y: auto; }
+    .admin-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+    .admin-header-row h2 { font-size: 1.8rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+    .stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Admin Table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .data-table th { text-align: left; padding: 0.6rem 1rem; background: var(--ink-3); border-bottom: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; font-weight: 600; }
+    .data-table td { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--muted); }
+    .data-table tr:hover td { background: var(--glass); }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(10,10,18,0.85); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--ink-2); border: 1px solid var(--border);
+      border-radius: var(--r); width: 100%; max-width: 560px;
+      max-height: 85vh; overflow-y: auto;
+      animation: pageIn 0.35s ease;
+    }
+    .modal-header { padding: 1.5rem 1.5rem 1rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .modal-title { font-size: 1.3rem; }
+    .modal-close { background: none; border: none; color: var(--muted); font-size: 1.1rem; padding: 4px; transition: var(--t); }
+    .modal-close:hover { color: #fff; }
+    .modal-body { padding: 1.5rem; }
+    .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border); display: flex; gap: 0.75rem; justify-content: flex-end; }
+    .form-group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Login form */
+    .login-wrap { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 68px); padding: 2rem; }
+    .login-box { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 2.5rem; text-align: center; }
+    .login-box h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .login-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
+    .login-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.5rem; margin-bottom: 1rem; }
+
+    /* ══════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════ */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--ink-2); border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem 2rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    .footer-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-top: 0.8rem; }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-family: 'Space Mono', monospace; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { font-size: 0.85rem; color: var(--muted); transition: var(--t); }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+    .footer-bottom a { color: var(--gold); }
+
+    /* ══════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: rgba(10,10,18,0.97); border-bottom: 1px solid var(--border); padding: 1rem; gap: 0.25rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .about-hero-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .form-group-grid { grid-template-columns: 1fr; }
+      .form-2col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 3rem 1.25rem; }
+      .section-sm { padding: 2rem 1.25rem; }
+      .hero { padding: 5rem 1.25rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-divider { display: none; }
+      .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- ── NAVBAR ──────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    
+    <div class="nav-logo-wrap">
+      <img src="./frontend/images.jpg" alt="Art Circle Logo" loading="lazy" />
+    </div>
+
+    <div class="nav-title-wrap">
+      <div class="nav-title">PCCoE Art Circle</div>
+      <div class="nav-sub">Where Creativity Finds its Circle</div>
+    </div>
+
+  </div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" data-page="home" class="active"><i class="fa-solid fa-house-chimney"></i> Home</a></li>
+    <li><a href="#" data-page="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+    <li><a href="#" data-page="members"><i class="fa-solid fa-users"></i> Members</a></li>
+    <li><a href="#" data-page="events"><i class="fa-solid fa-calendar-star"></i> Events</a></li>
+    <li><a href="#" data-page="achievements"><i class="fa-solid fa-trophy"></i> Achievements</a></li>
+    <li><a href="#" data-page="gallery"><i class="fa-solid fa-images"></i> Gallery</a></li>
+    <li><a href="#" data-page="contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+    <li><button class="nav-cta" onclick="showPage('admin')"><i class="fa-solid fa-lock"></i> Admin</button></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow"><i class="fa-solid fa-palette"></i> &nbsp; PCCoE Art Circle • Est. 2013 • Pune, India</div>
+    <h1 class="hero-title">Where <em>Creativity</em><br> Finds its Circle</h1>
+    <p class="hero-subtitle">The vibrant hub of dance, music, drama, and fine arts at Pimpri Chinchwad College of Engineering. Discover your creative self.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="showPage('events')"><i class="fa-solid fa-calendar"></i> Upcoming Events</button>
+      <button class="btn btn-outline" onclick="showPage('members')"><i class="fa-solid fa-users"></i> Meet the Team</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" id="stat-members">—</div><div class="hero-stat-lbl">Active Members</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="hero-stat-num">11</div><div class="hero-stat-lbl">Clubs & Wings</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="stat-events">—</div><div class="hero-stat-lbl">Events Organised</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="hero-stat-num">25+</div><div class="hero-stat-lbl">Years of Legacy</div></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-inner" id="marquee-inner">
+      <span>Dance</span><i class="fa-solid fa-star"></i>
+      <span>Music</span><i class="fa-solid fa-star"></i>
+      <span>Drama</span><i class="fa-solid fa-star"></i>
+      <span>Fine Arts</span><i class="fa-solid fa-star"></i>
+      <span>Photography</span><i class="fa-solid fa-star"></i>
+      <span>Calligraphy</span><i class="fa-solid fa-star"></i>
+      <span>Rangoli</span><i class="fa-solid fa-star"></i>
+      <span>Theatre</span><i class="fa-solid fa-star"></i>
+      <span>Painting</span><i class="fa-solid fa-star"></i>
+      <span>Sculpture</span><i class="fa-solid fa-star"></i>
+      <span>Digital Art</span><i class="fa-solid fa-star"></i>
+      <!-- duplicate for seamless loop -->
+      <span>Dance</span><i class="fa-solid fa-star"></i>
+      <span>Music</span><i class="fa-solid fa-star"></i>
+      <span>Drama</span><i class="fa-solid fa-star"></i>
+      <span>Fine Arts</span><i class="fa-solid fa-star"></i>
+      <span>Photography</span><i class="fa-solid fa-star"></i>
+      <span>Calligraphy</span><i class="fa-solid fa-star"></i>
+      <span>Rangoli</span><i class="fa-solid fa-star"></i>
+      <span>Theatre</span><i class="fa-solid fa-star"></i>
+      <span>Painting</span><i class="fa-solid fa-star"></i>
+      <span>Sculpture</span><i class="fa-solid fa-star"></i>
+      <span>Digital Art</span><i class="fa-solid fa-star"></i>
+    </div>
+  </div>
+
+  <!-- Our 11 Clubs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="badge">Our Wings</div>
+      <h2 class="section-title">11 <span>Creative Clubs</span></h2>
+      <p class="section-desc">Explore the diverse artistic wings that make up the PCCoE Art Circle — something for every talent.</p>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="clubs-grid">
+      <div class="club-chip"><i class="fa-solid fa-shoe-prints"></i><span>Dance Club</span></div>
+      <div class="club-chip"><i class="fa-solid fa-music"></i><span>Music Club</span></div>
+      <div class="club-chip"><i class="fa-solid fa-masks-theater"></i><span>Drama Club</span></div>
+      <div class="club-chip"><i class="fa-solid fa-paintbrush"></i><span>Fine Arts</span></div>
+      <div class="club-chip"><i class="fa-solid fa-camera"></i><span>Photography</span></div>
+      <div class="club-chip"><i class="fa-solid fa-pen-nib"></i><span>Calligraphy</span></div>
+      <div class="club-chip"><i class="fa-solid fa-palette"></i><span>Rangoli</span></div>
+      <div class="club-chip"><i class="fa-solid fa-film"></i><span>Short Films</span></div>
+      <div class="club-chip"><i class="fa-solid fa-laptop"></i><span>Digital Art</span></div>
+      <div class="club-chip"><i class="fa-solid fa-feather-pointed"></i><span>Literature</span></div>
+      <div class="club-chip"><i class="fa-solid fa-star"></i><span>Events Wing</span></div>
+    </div>
+  </div>
+
+  <!-- Faculty In-Charge Spotlight -->
+  <div class="section-sm" style="padding-top:0;">
+    <div class="section-header">
+      <div class="badge">Faculty Coordinator</div>
+      <h2 class="section-title">Our <span>Faculty In-Charge</span></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-avatar">MN</div>
+      <div class="faculty-info">
+        <h3>Dr. Masnaji R. Nukulwar</h3>
+        <div class="role">PCCoE Art Circle In-Charge</div>
+        <div class="contact">
+          <span><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:6px;"></i> <a href="mailto:masnaji.nukulwar@pccoepune.org">masnaji.nukulwar@pccoepune.org</a></span>
+          <span><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:6px;"></i> 7263026572</span>
+          <span><i class="fa-solid fa-building" style="color:var(--gold);margin-right:6px;"></i> Pimpri Chinchwad College of Engineering (PCCOE)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Events -->
+  <div class="section" style="padding-top:2rem;">
+    <div class="section-header">
+      <div class="badge">Latest</div>
+      <h2 class="section-title">Recent <span>Activities</span></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="home-events-grid" id="home-events-grid">
+      <!-- populated by JS -->
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn btn-outline" onclick="showPage('events')">View All Events &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-grid">
+      <div class="about-text">
+        <div class="badge">About Us</div>
+        <h2>More than a club — <span style="color:var(--gold);font-style:italic;">a culture</span></h2>
+        <p>PCCoE Art Circle is the official cultural body of Pimpri Chinchwad College of Engineering (PCCOE), Nigdi, Pune. It is the meeting point where technical minds discover their creative souls — through dance, music, drama, fine arts, and much more.</p>
+        <p>With 11 active clubs under one roof, the Art Circle gives students an inclusive, nurturing space to explore their artistic side alongside their engineering studies.</p>
+        <ul class="objectives-list">
+          <li><i class="fa-solid fa-circle-check"></i> Promote cultural activities and provide a platform for students to showcase their talents.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Plan, coordinate and control all cultural activities of the students.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Guide students to participate in inter-collegiate and state-level competitions.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Provide guidance through experts to enhance skills and ensure overall development.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Arrange essential facilities for students' preparation and practice sessions.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Monitor and maintain discipline during the conduct of events.</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="about-stat-card">
+          <div class="about-stat-icon icon-gold"><i class="fa-solid fa-users"></i></div>
+          <div><h3 id="about-members">300+</h3><p>Student Members Across Departments</p></div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-icon icon-teal"><i class="fa-solid fa-calendar-check"></i></div>
+          <div><h3>50+</h3><p>Cultural Events Organised</p></div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-icon icon-purple"><i class="fa-solid fa-grip"></i></div>
+          <div><h3>11</h3><p>Active Clubs & Creative Wings</p></div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-icon icon-blue"><i class="fa-solid fa-trophy"></i></div>
+          <div><h3>30+</h3><p>Awards & Recognitions</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission / Vision -->
+    <div class="mv-grid">
+      <div class="card mv-card">
+        <h3><i class="fa-solid fa-bullseye" style="margin-right:8px;"></i>Our Mission</h3>
+        <p>To foster a vibrant cultural ecosystem within PCCOE where students can freely express their artistic identity, develop leadership skills through event management, and represent the college in prestigious competitions across Maharashtra and India.</p>
+      </div>
+      <div class="card mv-card">
+        <h3><i class="fa-solid fa-eye" style="margin-right:8px;"></i>Our Vision</h3>
+        <p>To be the most celebrated cultural body in the engineering colleges of Pune, known for producing well-rounded individuals who excel both in technology and the arts — true ambassadors of creativity from PCCOE.</p>
+      </div>
+    </div>
+
+    <!-- Notable Achievements Summary -->
+    <div class="section-header" style="margin-top:3rem;margin-bottom:1.5rem;">
+      <div class="badge">Landmark Moments</div>
+      <h2 class="section-title">Art Circle <span>Highlights</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="padding:1.4rem;">
+        <div class="achievement-icon"><i class="fa-solid fa-award"></i></div>
+        <h3 style="font-size:1rem;margin-bottom:.3rem;">Purushottam Karandak</h3>
+        <p style="font-size:.82rem;color:var(--muted);">Maitreyee Hatwalne (BE E&TC) won Consolation Prize for Acting in the prestigious Purushottam Karandak.</p>
+      </div>
+      <div class="card" style="padding:1.4rem;">
+        <div class="achievement-icon"><i class="fa-solid fa-star"></i></div>
+        <h3 style="font-size:1rem;margin-bottom:.3rem;">Firodia Karandak 2024</h3>
+        <p style="font-size:.82rem;color:var(--muted);">The play "Swarg Express" performed as a tribute for Firodia Karandak 2024, captivating over 300 students.</p>
+      </div>
+      <div class="card" style="padding:1.4rem;">
+        <div class="achievement-icon"><i class="fa-solid fa-medal"></i></div>
+        <h3 style="font-size:1rem;margin-bottom:.3rem;">Symbiosis Natyavachan</h3>
+        <p style="font-size:.82rem;color:var(--muted);">Students participated in the prestigious Symbiosis Natyavachan Karandak — an intercollegiate theatrical event with 33 competing teams.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MEMBERS PAGE — UPDATED WITH REAL DATABASE DATA
+     PCCOE ART CIRCLE (2025-26) — Fully synced with your MySQL schema
+     Real students (14 unique after deduplication) + 1 alumni
+     Dynamic JS filtering & rendering
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-members">
+  <div class="section">
+    <div class="section-header">
+      <div class="badge">Our People</div>
+      <h2 class="section-title">Meet the <span>Team</span></h2>
+      <p class="section-desc">The passionate students and alumni who make PCCoE Art Circle the creative powerhouse it is.</p>
+      <div class="gold-rule"></div>
+    </div>
+
+    <!-- Faculty Coordinator Card (unchanged — real faculty data) -->
+    <div style="margin-bottom:2.5rem;">
+      <div class="badge" style="margin-bottom:1rem;">Faculty In-Charge</div>
+      <div class="faculty-card">
+        <div class="faculty-avatar">MN</div>
+        <div class="faculty-info">
+          <h3>Dr. Masnaji R. Nukulwar</h3>
+          <div class="role">PCCoE Art Circle In-Charge</div>
+          <div class="contact">
+            <span><i class="fa-solid fa-envelope" style="color:var(--gold);margin-right:6px;"></i> <a href="mailto:masnaji.nukulwar@pccoepune.org">masnaji.nukulwar@pccoepune.org</a></span>
+            <span><i class="fa-solid fa-phone" style="color:var(--gold);margin-right:6px;"></i> 7263026572</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-strip">
+      <button class="tab-btn active" onclick="switchMemberTab('students',this)">Student Members</button>
+      <button class="tab-btn" onclick="switchMemberTab('alumni',this)">Alumni</button>
+    </div>
+
+    <!-- Students Tab -->
+    <div class="tab-content active" id="tab-students">
+      <div class="filter-row">
+        <input type="text" class="filter-input" id="members-search" placeholder="Search by name, skill..." oninput="filterMembers()" />
+        
+        <!-- Updated department options — EXACT match with your DB values -->
+        <select class="filter-select" id="members-dept" onchange="filterMembers()">
+          <option value="">All Departments</option>
+          <option value="Mechanical">Mechanical Engineering</option>
+          <option value="Computer (Regional)">Computer Engineering (Regional)</option>
+          <option value="Civil">Civil Engineering</option>
+          <option value="EnTC">Electronics & TC</option>
+          <option value="AiML">AI & ML</option>
+        </select>
+        
+        <!-- Updated year options — matches ENUM('FY','SY','TY','BTech') -->
+        <select class="filter-select" id="members-year" onchange="filterMembers()">
+          <option value="">All Years</option>
+          <option value="FY">FY</option>
+          <option value="SY">SY</option>
+          <option value="TY">TY</option>
+          <option value="BTech">BTech</option>
+        </select>
+      </div>
+      <div class="grid-3" id="members-grid"></div>
+    </div>
+
+    <!-- Alumni Tab -->
+    <div class="tab-content" id="tab-alumni">
+      <div class="grid-3" id="alumni-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript — Populates REAL data from your SQL schema -->
+<script>
+  // ====================== REAL DATA FROM YOUR DATABASE ======================
+  // Students (14 unique records — duplicates of Anushka & Shivam merged)
+  const studentsData = [
+    {
+      id: 1,
+      name: "Anushka Bhoite",
+      roll_no: "PCCOE2025001",
+      department: "Mechanical",
+      year: "TY",
+      role: "Coordinator, Club Head - Writing and Poetry Club",
+      skills: "Writing, Poetry, Leadership",
+      email: "anushka.bhoite@pccoe.edu.in",
+      phone: "8483834912"
+    },
+    {
+      id: 2,
+      name: "Ajinkya Chaudhari",
+      roll_no: "PCCOE2025002",
+      department: "Mechanical",
+      year: "TY",
+      role: "Secretary",
+      skills: "Event Management, Leadership",
+      email: "ajinkya.chaudhari@pccoe.edu.in",
+      phone: "9119911973"
+    },
+    {
+      id: 3,
+      name: "Advait Nathe",
+      roll_no: "PCCOE2025003",
+      department: "Computer (Regional)",
+      year: "TY",
+      role: "Convenor",
+      skills: "Anchoring, Leadership",
+      email: "advait.nathe@pccoe.edu.in",
+      phone: "9579945613"
+    },
+    {
+      id: 4,
+      name: "Viraj Pachkudave",
+      roll_no: "PCCOE2025004",
+      department: "Civil",
+      year: "SY",
+      role: "Co-Convenor",
+      skills: "Theatre, Photography",
+      email: "viraj.pachkudave@pccoe.edu.in",
+      phone: "8999940165"
+    },
+    {
+      id: 5,
+      name: "Aarya Deshpande",
+      roll_no: "PCCOE2025005",
+      department: "Mechanical",
+      year: "TY",
+      role: "Vi Pra",
+      skills: "Writing, Poetry",
+      email: "aarya.deshpande@pccoe.edu.in",
+      phone: "8788741164"
+    },
+    {
+      id: 6,
+      name: "Shivam Khetan",
+      roll_no: "PCCOE2025006",
+      department: "Mechanical",
+      year: "TY",
+      role: "Treasurer, Club Head - Arts and Craft Club",
+      skills: "Arts & Craft, Short Film, Painting",
+      email: "shivam.khetan@pccoe.edu.in",
+      phone: "9422435595"
+    },
+    {
+      id: 7,
+      name: "Raghavendra Karande",
+      roll_no: "PCCOE2025007",
+      department: "EnTC",
+      year: "TY",
+      role: "Club Head - Music Club",
+      skills: "Music, Singing, Instruments",
+      email: "raghavendra.karande@pccoe.edu.in",
+      phone: "8767389198"
+    },
+    {
+      id: 8,
+      name: "Jui Yewale",
+      roll_no: "PCCOE2025008",
+      department: "EnTC",
+      year: "TY",
+      role: "Club Head - Dance Club",
+      skills: "Dance, Choreography",
+      email: "jui.yewale@pccoe.edu.in",
+      phone: "9960513877"
+    },
+    {
+      id: 9,
+      name: "Manasi Dixit",
+      roll_no: "PCCOE2025009",
+      department: "Mechanical",
+      year: "TY",
+      role: "Club Head - Theatre Club",
+      skills: "Acting, Theatre",
+      email: "manasi.dixit@pccoe.edu.in",
+      phone: "7218082006"
+    },
+    {
+      id: 10,
+      name: "Samruddhi Nimbalkar",
+      roll_no: "PCCOE2025011",
+      department: "EnTC",
+      year: "TY",
+      role: "Club Head - Anchoring Club",
+      skills: "Anchoring, Dance",
+      email: "samruddhi.nimbalkar@pccoe.edu.in",
+      phone: "9960513877"
+    },
+    {
+      id: 11,
+      name: "Vaibhav Dandge",
+      roll_no: "PCCOE2025012",
+      department: "Mechanical",
+      year: "TY",
+      role: "Club Head - Short Film Club",
+      skills: "Filmmaking, Photography",
+      email: "vaibhav.dandge@pccoe.edu.in",
+      phone: "8767164811"
+    },
+    {
+      id: 12,
+      name: "Vibhuti Sahu",
+      roll_no: "PCCOE2025014",
+      department: "EnTC",
+      year: "TY",
+      role: "Club Head - Rangoli Club",
+      skills: "Rangoli, Craft",
+      email: "vibhuti.sahu@pccoe.edu.in",
+      phone: "8600964115"
+    },
+    {
+      id: 13,
+      name: "Adinna Thaware",
+      roll_no: "PCCOE2025015",
+      department: "AiML",
+      year: "TY",
+      role: "Club Head - Social Media Club",
+      skills: "Social Media, Photography",
+      email: "adinna.thaware@pccoe.edu.in",
+      phone: "7020582766"
+    },
+    {
+      id: 14,
+      name: "Swapnil Devkate",
+      roll_no: "PCCOE2025016",
+      department: "Mechanical",
+      year: "TY",
+      role: "Club Head - Photography Club",
+      skills: "Photography, Videography",
+      email: "swapnil.devkate@pccoe.edu.in",
+      phone: "8308106454"
+    }
+  ];
+
+  // Alumni (real data from your schema)
+  const alumniData = [
+    {
+      id: 1,
+      name: "Saniya Mungare",
+      roll_no: "PCCOE2023001",
+      department: "Information Technology",
+      graduation_year: 2025,
+      achievements: "1st Prize — Indian Classical & Light Vocal (SPPU Jallosh 2025 & University Level)",
+      current_position: "Singer / Performer",
+      company: "Freelance / Further Studies",
+      email: "saniya.mungare@pccoe.edu.in"
+    }
+  ];
+
+  // Helper: Generate initials for avatar
+  function getInitials(name) {
+    return name
+      .split(" ")
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase()
+      .substring(0, 2);
+  }
+
+  // Render Students Grid
+  function renderStudents(data) {
+    const grid = document.getElementById("members-grid");
+    grid.innerHTML = "";
+
+    if (data.length === 0) {
+      grid.innerHTML = `<div class="no-results">😕 No members found matching your filters.</div>`;
+      return;
+    }
+
+    data.forEach((student) => {
+      const cardHTML = `
+        <div class="member-card">
+          <div class="member-avatar">${getInitials(student.name)}</div>
+          <h3>${student.name}</h3>
+          <div class="role">${student.role}</div>
+          <div class="meta">${student.department} • ${student.year}</div>
+          ${student.skills ? `<div class="skills">💡 ${student.skills}</div>` : ""}
+          <div class="contact-info">
+            <a href="mailto:${student.email}" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            ${student.phone ? `<a href="tel:${student.phone}" title="Call"><i class="fa-solid fa-phone"></i></a>` : ""}
+          </div>
+        </div>`;
+      grid.innerHTML += cardHTML;
+    });
+  }
+
+  // Render Alumni Grid
+  function renderAlumni(data) {
+    const grid = document.getElementById("alumni-grid");
+    grid.innerHTML = "";
+
+    data.forEach((alum) => {
+      const cardHTML = `
+        <div class="member-card alumni-card">
+          <div class="member-avatar">${getInitials(alum.name)}</div>
+          <h3>${alum.name}</h3>
+          <div class="role">Alumni ${alum.graduation_year}</div>
+          <div class="meta">${alum.department} • ${alum.current_position}</div>
+          <div class="achievements">${alum.achievements}</div>
+          <div class="contact-info">
+            <a href="mailto:${alum.email}" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>`;
+      grid.innerHTML += cardHTML;
+    });
+  }
+
+  // Filter function for students
+  function filterMembers() {
+    const searchTerm = document.getElementById("members-search").value.toLowerCase().trim();
+    const selectedDept = document.getElementById("members-dept").value;
+    const selectedYear = document.getElementById("members-year").value;
+
+    const filtered = studentsData.filter((student) => {
+      const matchesSearch =
+        !searchTerm ||
+        student.name.toLowerCase().includes(searchTerm) ||
+        (student.skills && student.skills.toLowerCase().includes(searchTerm));
+
+      const matchesDept = !selectedDept || student.department === selectedDept;
+      const matchesYear = !selectedYear || student.year === selectedYear;
+
+      return matchesSearch && matchesDept && matchesYear;
+    });
+
+    renderStudents(filtered);
+  }
+
+  // Tab switching
+  function switchMemberTab(tabName, btn) {
+    // Update active tab button
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    // Show correct content
+    document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+    document.getElementById(`tab-${tabName}`).classList.add("active");
+
+    // Lazy render alumni only when tab is opened
+    if (tabName === "alumni" && document.getElementById("alumni-grid").children.length === 0) {
+      renderAlumni(alumniData);
+    }
+  }
+
+  // Auto-load data when page loads
+  document.addEventListener("DOMContentLoaded", () => {
+    renderStudents(studentsData);        // Load all students by default
+    // Alumni will load when tab is clicked (lazy)
+  });
+</script>
+
+<!-- ══════════════════════════════════════════════════════
+     EVENTS PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-events">
+  <div class="section">
+    <div class="section-header">
+      <div class="badge">Activities</div>
+      <h2 class="section-title">Events & <span>Activities</span></h2>
+      <p class="section-desc">From workshops and competitions to grand cultural fests — here's what we've been up to.</p>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="filter-row">
+      <input type="text" class="filter-input" id="events-search" placeholder="Search events..." oninput="filterEvents()" />
+      <select class="filter-select" id="events-status" onchange="filterEvents()">
+        <option value="">All Status</option>
+        <option>Upcoming</option><option>Completed</option>
+      </select>
+      <select class="filter-select" id="events-category" onchange="filterEvents()">
+        <option value="">All Categories</option>
+        <option>Exhibition</option><option>Workshop</option><option>Cultural</option><option>Competition</option><option>Fest</option>
+      </select>
+    </div>
+    <div class="grid-2" id="events-grid"><!-- JS --></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ACHIEVEMENTS PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-achievements">
+  <div class="section">
+    <div class="section-header">
+      <div class="badge">Accolades</div>
+      <h2 class="section-title">Our <span>Achievements</span></h2>
+      <p class="section-desc">Recognition that fuels our passion to push the boundaries of creativity and excellence.</p>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="filter-row">
+      <input type="text" class="filter-input" id="ach-search" placeholder="Search achievements..." oninput="filterAchievements()" />
+      <select class="filter-select" id="ach-year" onchange="filterAchievements()">
+        <option value="">All Years</option>
+        <option>2024</option><option>2023</option><option>2022</option>
+      </select>
+      <select class="filter-select" id="ach-category" onchange="filterAchievements()">
+        <option value="">All</option>
+        <option>Individual</option><option>Club</option><option>Team</option>
+      </select>
+    </div>
+    <div class="grid-3" id="achievements-grid"><!-- JS --></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     GALLERY PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="section">
+    <div class="section-header">
+      <div class="badge">Memories</div>
+      <h2 class="section-title">Photo <span>Gallery</span></h2>
+      <p class="section-desc">Glimpses of our events, workshops, performances, and unforgettable moments at PCCoE Art Circle.</p>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="filter-row" style="justify-content:center;">
+      <button class="btn btn-gold btn-sm gal-filter active" data-cat="all" onclick="filterGallery('all',this)">All</button>
+      <button class="btn btn-glass btn-sm gal-filter" data-cat="exhibition" onclick="filterGallery('exhibition',this)">Exhibitions</button>
+      <button class="btn btn-glass btn-sm gal-filter" data-cat="workshop" onclick="filterGallery('workshop',this)">Workshops</button>
+      <button class="btn btn-glass btn-sm gal-filter" data-cat="cultural" onclick="filterGallery('cultural',this)">Cultural</button>
+      <button class="btn btn-glass btn-sm gal-filter" data-cat="competition" onclick="filterGallery('competition',this)">Competitions</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"><!-- JS --></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="badge">Get in Touch</div>
+        <h2>Contact <span style="color:var(--gold);font-style:italic;">Art Circle</span></h2>
+        <p>Have questions, want to join, or collaborate with us? Reach out to the PCCoE Art Circle team — we'd love to hear from you!</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>Pimpri Chinchwad College of Engineering (PCCOE),<br>Sector 26, Pradhikaran, Nigdi, Pune — 411 044</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 8087174347 (College Main)<br>+91 7263026572 (Art Circle In-Charge)</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>pccoeadmin@gmail.com (General)<br>masnaji.nukulwar@pccoepune.org (Art Circle)</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <h4>Website</h4>
+              <p><a href="https://www.pccoepune.com/pccoe-art-circle.php" target="_blank" style="color:var(--gold);">www.pccoepune.com/pccoe-art-circle.php</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a class="social-btn" href="https://www.facebook.com/artcircle.13/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="social-btn" href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="social-btn" href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a class="social-btn" href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <div class="form-2col">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="What is this regarding?" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Club of Interest</label>
+          <select class="form-input">
+            <option value="">Select a club (optional)</option>
+            <option>Dance Club</option><option>Music Club</option><option>Drama Club</option>
+            <option>Fine Arts</option><option>Photography</option><option>Calligraphy</option>
+            <option>Rangoli</option><option>Short Films</option><option>Digital Art</option>
+            <option>Literature</option><option>Events Wing</option><option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="handleContactSubmit()">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+        <p id="contact-success" style="display:none;color:var(--teal);text-align:center;margin-top:1rem;font-size:.88rem;"><i class="fa-solid fa-circle-check"></i> Message sent! We'll get back to you soon.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ADMIN PAGE
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+
+  <!-- Login screen -->
+  <div id="admin-login" class="login-wrap">
+    <div class="login-box">
+      <div style="margin-bottom:1.5rem;"><i class="fa-solid fa-palette" style="font-size:2.5rem;color:var(--gold);"></i></div>
+      <h2>Admin Login</h2>
+      <p>Access the PCCoE Art Circle management panel.</p>
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" id="a-user" placeholder="admin" />
+      </div>
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="a-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()" />
+      </div>
+      <p class="login-error" id="login-error" style="display:none;">Invalid credentials. Try admin / admin123</p>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:.5rem;" onclick="adminLogin()">
+        <i class="fa-solid fa-lock-open"></i> Sign In
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div style="padding:0 0.5rem;margin-bottom:1.5rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;">Art Circle</div>
+          <div style="font-size:0.68rem;color:var(--gold);font-family:'Space Mono',monospace;letter-spacing:.12em;">ADMIN PANEL</div>
+        </div>
+        <h3>Navigation</h3>
+        <button class="sidebar-btn active" onclick="adminTab('overview',this)"><i class="fa-solid fa-gauge"></i> Overview</button>
+        <button class="sidebar-btn" onclick="adminTab('students',this)"><i class="fa-solid fa-user-graduate"></i> Students</button>
+        <button class="sidebar-btn" onclick="adminTab('alumni',this)"><i class="fa-solid fa-user-tie"></i> Alumni</button>
+        <button class="sidebar-btn" onclick="adminTab('achievements',this)"><i class="fa-solid fa-trophy"></i> Achievements</button>
+        <button class="sidebar-btn" onclick="adminTab('events',this)"><i class="fa-solid fa-calendar-star"></i> Events</button>
+        <div style="margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <button class="sidebar-btn" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-main">
+        <!-- Overview Tab -->
+        <div id="tab-overview">
+          <div class="admin-header-row">
+            <h2>Dashboard Overview</h2>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-icon icon-gold"><i class="fa-solid fa-users"></i></div><div><div class="stat-num" id="ds-members">—</div><div class="stat-lbl">Active Members</div></div></div>
+            <div class="stat-card"><div class="stat-icon icon-blue"><i class="fa-solid fa-user-tie"></i></div><div><div class="stat-num" id="ds-alumni">—</div><div class="stat-lbl">Alumni</div></div></div>
+            <div class="stat-card"><div class="stat-icon icon-purple"><i class="fa-solid fa-calendar"></i></div><div><div class="stat-num" id="ds-events">—</div><div class="stat-lbl">Total Events</div></div></div>
+            <div class="stat-card"><div class="stat-icon icon-teal"><i class="fa-solid fa-trophy"></i></div><div><div class="stat-num" id="ds-achievements">—</div><div class="stat-lbl">Achievements</div></div></div>
+          </div>
+          <p style="color:var(--muted);font-size:0.88rem;">Use the sidebar to manage students, alumni, achievements, and events.</p>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="tab-students-admin" style="display:none;">
+          <div class="admin-header-row">
+            <h2>Student Members</h2>
+            <button class="btn btn-gold btn-sm" onclick="openModal('student')"><i class="fa-solid fa-plus"></i> Add Student</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Roll No.</th><th>Department</th><th>Year</th><th>Role</th><th>Skills</th><th>Actions</th></tr></thead>
+              <tbody id="admin-students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Alumni Tab -->
+        <div id="tab-alumni-admin" style="display:none;">
+          <div class="admin-header-row">
+            <h2>Alumni</h2>
+            <button class="btn btn-gold btn-sm" onclick="openModal('alumni')"><i class="fa-solid fa-plus"></i> Add Alumni</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Department</th><th>Grad. Year</th><th>Position</th><th>Company</th><th>Actions</th></tr></thead>
+              <tbody id="admin-alumni-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Achievements Tab -->
+        <div id="tab-achievements-admin" style="display:none;">
+          <div class="admin-header-row">
+            <h2>Achievements</h2>
+            <button class="btn btn-gold btn-sm" onclick="openModal('achievement')"><i class="fa-solid fa-plus"></i> Add Achievement</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Title</th><th>Year</th><th>Category</th><th>Winner</th><th>Actions</th></tr></thead>
+              <tbody id="admin-achievements-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Events Tab -->
+        <div id="tab-events-admin" style="display:none;">
+          <div class="admin-header-row">
+            <h2>Events</h2>
+            <button class="btn btn-gold btn-sm" onclick="openModal('event')"><i class="fa-solid fa-plus"></i> Add Event</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Event Name</th><th>Date</th><th>Venue</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:.75rem;">
+        <div class="nav-logo-wrap" style="width:38px;height:38px;"></div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.05rem;">PCCoE Art Circle</div>
+          <div style="font-size:0.6rem;color:var(--gold);font-family:'Space Mono',monospace;letter-spacing:.15em;">PCCOE, PUNE</div>
+        </div>
+      </div>
+      <p>Where Engineering & Culture Meet Together. The official cultural body of Pimpri Chinchwad College of Engineering, Nigdi, Pune.</p>
+      <div class="social-links" style="margin-top:1rem;">
+        <a class="social-btn" href="https://www.facebook.com/artcircle.13/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" onclick="showPage('members')">Members</a></li>
+        <li><a href="#" onclick="showPage('events')">Events</a></li>
+        <li><a href="#" onclick="showPage('achievements')">Achievements</a></li>
+        <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.pccoepune.com/pccoe-art-circle.php" target="_blank">Official PCCOE Page</a></li>
+        <li><a href="tel:+918087174347">+91 8087174347</a></li>
+        <li><a href="mailto:pccoeadmin@gmail.com">pccoeadmin@gmail.com</a></li>
+        <li><a>Sector 26, Pradhikaran, Nigdi, Pune 411 044</a></li>
+        <li><a href="https://www.facebook.com/artcircle.13/" target="_blank">Facebook Page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PCCoE Art Circle — Pimpri Chinchwad College of Engineering, Pune. All Rights Reserved.</p>
+    <p>Affiliated to <a href="https://www.pccoepune.com" target="_blank">PCCOE, Pune</a> | NBA & NAAC 'A' Grade Accredited</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════ -->
+<!-- Student Modal -->
+<div class="modal-overlay" id="modal-student">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-student-title">Add Student</h3>
+      <button class="modal-close" onclick="closeModal('student')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="s-id" />
+      <div class="form-group-grid">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="s-name" placeholder="Full name" /></div>
+        <div class="form-group"><label class="form-label">Roll Number</label><input class="form-input" id="s-roll" placeholder="PCCOEXXXXXX" /></div>
+        <div class="form-group"><label class="form-label">Department</label>
+          <select class="form-input" id="s-dept">
+            <option>Computer Engineering</option><option>Information Technology</option>
+            <option>Electronics & TC</option><option>Mechanical Engineering</option>
+            <option>Civil Engineering</option><option>AI & ML</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Year</label>
+          <select class="form-input" id="s-year"><option>FY</option><option>SY</option><option>TY</option><option>BE</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Role</label>
+          <select class="form-input" id="s-role">
+            <option>Core Member</option><option>Club Head</option><option>Co-Head</option>
+            <option>Event Coordinator</option><option>Secretary</option><option>Treasurer</option>
+            <option>Vice President</option><option>President</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="s-email" placeholder="name@pccoe.edu.in" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Skills / Art Forms</label><input class="form-input" id="s-skills" placeholder="e.g. Painting, Dance, Photography" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closeModal('student')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveStudent()">Save Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- Alumni Modal -->
+<div class="modal-overlay" id="modal-alumni">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-alumni-title">Add Alumni</h3>
+      <button class="modal-close" onclick="closeModal('alumni')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="al-id" />
+      <div class="form-group-grid">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="al-name" /></div>
+        <div class="form-group"><label class="form-label">Roll Number</label><input class="form-input" id="al-roll" /></div>
+        <div class="form-group"><label class="form-label">Department</label><select class="form-input" id="al-dept"><option>Computer Engineering</option><option>Information Technology</option><option>Electronics & TC</option><option>Mechanical Engineering</option><option>Civil Engineering</option></select></div>
+        <div class="form-group"><label class="form-label">Graduation Year</label><input class="form-input" id="al-year" type="number" min="2000" max="2030" /></div>
+        <div class="form-group"><label class="form-label">Current Position</label><input class="form-input" id="al-position" /></div>
+        <div class="form-group"><label class="form-label">Company</label><input class="form-input" id="al-company" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Achievements at Art Circle</label><textarea class="form-textarea" id="al-achievements" style="min-height:80px;"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closeModal('alumni')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveAlumni()">Save Alumni</button>
+    </div>
+  </div>
+</div>
+
+<!-- Achievement Modal -->
+<div class="modal-overlay" id="modal-achievement">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-achievement-title">Add Achievement</h3>
+      <button class="modal-close" onclick="closeModal('achievement')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ac-id" />
+      <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="ac-title" /></div>
+      <div class="form-group-grid">
+        <div class="form-group"><label class="form-label">Year</label><input class="form-input" id="ac-year" type="number" min="2000" max="2030" /></div>
+        <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="ac-category"><option>Individual</option><option>Club</option><option>Team</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Winner / Awardee</label><input class="form-input" id="ac-winner" /></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="ac-desc" style="min-height:80px;"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closeModal('achievement')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveAchievement()">Save Achievement</button>
+    </div>
+  </div>
+</div>
+
+<!-- Event Modal -->
+<div class="modal-overlay" id="modal-event">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-event-title">Add Event</h3>
+      <button class="modal-close" onclick="closeModal('event')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ev-id" />
+      <div class="form-group"><label class="form-label">Event Name</label><input class="form-input" id="ev-name" /></div>
+      <div class="form-group-grid">
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="ev-date" type="date" /></div>
+        <div class="form-group"><label class="form-label">Status</label><select class="form-input" id="ev-status"><option>Upcoming</option><option>Completed</option></select></div>
+        <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="ev-category"><option>Exhibition</option><option>Workshop</option><option>Cultural</option><option>Competition</option><option>Fest</option></select></div>
+        <div class="form-group"><label class="form-label">Participants</label><input class="form-input" id="ev-count" type="number" min="0" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Venue</label><input class="form-input" id="ev-venue" /></div>
+      <div class="form-group"><label class="form-label">Coordinators</label><input class="form-input" id="ev-coord" placeholder="Names of student coordinators" /></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="ev-description"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closeModal('event')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveEvent()">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+/* ── CONFIG ───────────────────────────────────────────── */
+const API = 'http://localhost:5001/api'; // Backend URL (update if deployed)
+let token = null;
+let adminUser = null;
+
+/* ── REAL DATA from PCCOE Art Circle ─────────────────── */
+
+/* ─── Current working copies ──────────────────────── */
+let allStudents     = [];
+let allAlumni       = [];
+let allAchievements = [];
+let allEvents       = [];
+
+/* ── SPA NAVIGATION ───────────────────────────────── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+  document.getElementById('nav-links').classList.remove('open');
+  window.scrollTo({ top:0, behavior:'smooth' });
+
+  if (name === 'members')      { loadMembers(); loadAlumni(); }
+  if (name === 'events')       loadEvents();
+  if (name === 'achievements') loadAchievements();
+  if (name === 'gallery')      loadGallery('all');
+  if (name === 'home')         loadHomeData();
+}
+
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); showPage(el.dataset.page); });
+});
+
+/* ── NAV LINKS ────────────────────────────────────── */
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+/* ── ANIMATE NUMBERS ─────────────────────────────── */
+function animateNum(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let current = 0;
+  const step  = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 40);
+}
+
+/* ── HOME PAGE ────────────────────────────────────── */
+function loadHomeData() {
+  // Fetch all data to get counts
+  Promise.all([
+    fetch(`${API}/students`).then(r => r.json()),
+    fetch(`${API}/events`).then(r => r.json()),
+  ]).then(([studentsRes, eventsRes]) => {
+    allStudents = studentsRes.success ? studentsRes.data : [];
+    allEvents = eventsRes.success ? eventsRes.data : [];
+    animateNum('stat-members', allStudents.length);
+    animateNum('stat-events', allEvents.length);
+
+    // Recent events grid
+    const grid = document.getElementById('home-events-grid');
+    const recent = [...allEvents].sort((a,b) => new Date(b.event_date)-new Date(a.event_date)).slice(0,4);
+    grid.innerHTML = recent.map(e => `
+      <div class="card mini-event-card">
+        <div class="ev-date"><i class="fa-regular fa-calendar"></i> ${fmt(e.event_date)}</div>
+        <h3>${e.event_name}</h3>
+        <p>${e.description.substring(0,120)}…</p>
+        <div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+          ${statusPill(e.status)} ${catPill(e.category)}
+        </div>
+      </div>
+    `).join('');
+  }).catch(err => console.error('Error loading home data:', err));
+}
+
+/* ── MEMBERS ──────────────────────────────────────── */
+function loadMembers() {
+  fetch(`${API}/students`)
+    .then(r => r.json())
+    .then(data => {
+      allStudents = data.success ? data.data : [];
+      renderMembers(allStudents);
+    })
+    .catch(err => console.error('Error loading students:', err));
+}
+function filterMembers() {
+  const q    = document.getElementById('members-search').value.toLowerCase();
+  const dept = document.getElementById('members-dept').value;
+  const year = document.getElementById('members-year').value;
+  const filtered = allStudents.filter(s =>
+    (!q    || s.name.toLowerCase().includes(q) || s.skills.toLowerCase().includes(q) || s.role.toLowerCase().includes(q)) &&
+    (!dept || s.department === dept) &&
+    (!year || s.year === year)
+  );
+  renderMembers(filtered);
+}
+function renderMembers(list) {
+  const grid = document.getElementById('members-grid');
+  if (!list.length) { grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">No members found.</p>'; return; }
+  grid.innerHTML = list.map(s => {
+    const initials = s.name.split(' ').map(n=>n[0]).join('').substring(0,2);
+    const colors   = ['#E8B84B','#1ABC9C','#9B59B6','#E74C3C','#3498DB'];
+    const col      = colors[s.id % colors.length];
+    const skills   = s.skills.split(',').slice(0,3);
+    return `
+      <div class="card member-card">
+        <div class="member-card-top">
+          <div class="member-avatar" style="background:${col}22;color:${col};border:1px solid ${col}44;">${initials}</div>
+          <div class="member-info">
+            <h3>${s.name}</h3>
+            <div class="member-role">${s.role}</div>
+            <div class="member-dept">${s.department} • ${s.year}</div>
+          </div>
+        </div>
+        <div class="member-tags">${skills.map(sk=>`<span class="tag">${sk.trim()}</span>`).join('')}</div>
+        <div class="member-meta">
+          ${s.email ? `<div class="member-meta-item"><i class="fa-solid fa-envelope"></i><span>${s.email}</span></div>` : ''}
+          <div class="member-meta-item"><i class="fa-solid fa-id-badge"></i><span>${s.roll_no}</span></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function loadAlumni() {
+  fetch(`${API}/alumni`)
+    .then(r => r.json())
+    .then(data => {
+      allAlumni = data.success ? data.data : [];
+      renderAlumni(allAlumni);
+    })
+    .catch(err => console.error('Error loading alumni:', err));
+}
+
+function renderAlumni(list) {
+  const grid = document.getElementById('alumni-grid');
+  grid.innerHTML = list.map(a => {
+    const initials = a.name.split(' ').map(n=>n[0]).join('').substring(0,2);
+    return `
+      <div class="card member-card">
+        <div class="member-card-top">
+          <div class="member-avatar" style="background:rgba(232,184,75,0.12);color:var(--gold);border:1px solid rgba(232,184,75,0.3);">${initials}</div>
+          <div class="member-info">
+            <h3>${a.name}</h3>
+            <div class="member-role">${a.current_position || 'Alumni'}</div>
+            <div class="member-dept">${a.company} • Batch ${a.graduation_year}</div>
+          </div>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item"><i class="fa-solid fa-building"></i><span>${a.department}</span></div>
+          <div class="member-meta-item"><i class="fa-solid fa-graduation-cap"></i><span>Class of ${a.graduation_year}</span></div>
+        </div>
+        ${a.achievements ? `<div style="margin-top:.8rem;font-size:.78rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.8rem;">${a.achievements}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function switchMemberTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-students').classList.toggle('active', tab === 'students');
+  document.getElementById('tab-alumni').classList.toggle('active', tab === 'alumni');
+}
+
+/* ── EVENTS ───────────────────────────────────────── */
+function loadEvents() {
+  fetch(`${API}/events`)
+    .then(r => r.json())
+    .then(data => {
+      allEvents = data.success ? data.data : [];
+      renderEvents(allEvents);
+    })
+    .catch(err => console.error('Error loading events:', err));
+}
+function filterEvents() {
+  const q    = document.getElementById('events-search').value.toLowerCase();
+  const st   = document.getElementById('events-status').value;
+  const cat  = document.getElementById('events-category').value;
+  renderEvents(allEvents.filter(e =>
+    (!q   || e.event_name.toLowerCase().includes(q) || e.description.toLowerCase().includes(q)) &&
+    (!st  || e.status === st) &&
+    (!cat || e.category === cat)
+  ));
+}
+function renderEvents(list) {
+  const grid = document.getElementById('events-grid');
+  if (!list.length) { grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">No events found.</p>'; return; }
+  grid.innerHTML = list.map(e => `
+    <div class="card event-card ${e.status === 'Upcoming' ? 'upcoming' : 'completed'}">
+      <div class="event-header">
+        <div>
+          <h3 class="event-title">${e.event_name}</h3>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;">
+            ${statusPill(e.status)} ${catPill(e.category)}
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:.7rem;color:var(--gold);text-align:right;white-space:nowrap;">${fmt(e.event_date)}</div>
+      </div>
+      <p class="event-desc">${e.description}</p>
+      <div class="event-meta-row">
+        <div class="event-meta-item"><i class="fa-solid fa-location-dot"></i>${e.venue}</div>
+        ${e.coordinator ? `<div class="event-meta-item"><i class="fa-solid fa-user-tie"></i>${e.coordinator}</div>` : ''}
+      </div>
+      <div class="event-footer">
+        <div class="participant-count">${e.participant_count > 0 ? `<strong>${e.participant_count}+</strong> participants` : 'Registrations open'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── ACHIEVEMENTS ─────────────────────────────────── */
+function loadAchievements() {
+  fetch(`${API}/achievements`)
+    .then(r => r.json())
+    .then(data => {
+      allAchievements = data.success ? data.data : [];
+      renderAchievements(allAchievements);
+    })
+    .catch(err => console.error('Error loading achievements:', err));
+}
+function filterAchievements() {
+  const q    = document.getElementById('ach-search').value.toLowerCase();
+  const yr   = document.getElementById('ach-year').value;
+  const cat  = document.getElementById('ach-category').value;
+  renderAchievements(allAchievements.filter(a =>
+    (!q   || a.title.toLowerCase().includes(q) || a.winner_name.toLowerCase().includes(q)) &&
+    (!yr  || String(a.year) === yr) &&
+    (!cat || a.category === cat)
+  ));
+}
+const ACHIEVEMENT_ICONS = { Individual:'fa-solid fa-user-shield', Club:'fa-solid fa-people-group', Team:'fa-solid fa-users' };
+function renderAchievements(list) {
+  const grid = document.getElementById('achievements-grid');
+  if (!list.length) { grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">No achievements found.</p>'; return; }
+  grid.innerHTML = list.map(a => `
+    <div class="card achievement-card">
+      <div class="achievement-icon"><i class="${ACHIEVEMENT_ICONS[a.category] || 'fa-solid fa-trophy'}"></i></div>
+      <h3>${a.title}</h3>
+      <p>${a.description}</p>
+      <div class="achievement-footer">
+        <span>${statusPillCategory(a.category)}</span>
+        <span>By <strong>${a.winner_name}</strong> • ${a.year}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── GALLERY ──────────────────────────────────────── */
+function loadGallery(cat) { renderGallery(cat); }
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gal-filter').forEach(b => {
+    b.className = 'btn btn-glass btn-sm gal-filter';
+  });
+  btn.className = 'btn btn-gold btn-sm gal-filter';
+  renderGallery(cat);
+}
+function renderGallery(cat) {
+  const grid = document.getElementById('gallery-grid');
+  const list = cat === 'all' ? DEMO_GALLERY : DEMO_GALLERY.filter(g => g.event.toLowerCase() === cat.toLowerCase());
+  const catColors = { cultural:'var(--gold)', competition:'#9B59B6', exhibition:'var(--teal)', workshop:'#E74C3C' };
+  grid.innerHTML = list.map(g => `
+    <div class="gallery-item">
+      <div class="gallery-item-inner" style="background:linear-gradient(135deg,var(--ink-3),var(--ink-4));">
+        <i class="fa-solid ${g.icon}" style="color:${catColors[g.event] || 'var(--gold)'};opacity:.7;"></i>
+      </div>
+      <div class="gallery-overlay">
+        <h3>${g.title}</h3>
+        <p>${g.desc}</p>
+        <div style="margin-top:.5rem;">${catPill(g.event)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── CONTACT ──────────────────────────────────────── */
+function handleContactSubmit() {
+  document.getElementById('contact-success').style.display = 'block';
+  setTimeout(() => { document.getElementById('contact-success').style.display = 'none'; }, 4000);
+}
+
+/* ── ADMIN ────────────────────────────────────────── */
+function adminLogin() {
+  const u = document.getElementById('a-user').value;
+  const p = document.getElementById('a-pass').value;
+  fetch(`${API}/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: u, password: p })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      token = data.token;
+      adminUser = data.admin;
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-dashboard').style.display = 'block';
+      loadAdminOverview();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  })
+  .catch(err => {
+    console.error('Login error:', err);
+    document.getElementById('login-error').style.display = 'block';
+  });
+}
+function adminLogout() {
+  adminUser = null;
+  document.getElementById('admin-login').style.display = '';
+  document.getElementById('admin-dashboard').style.display = 'none';
+}
+function adminTab(tab, btn) {
+  ['overview','students','alumni','achievements','events'].forEach(t => {
+    document.getElementById(`tab-${t === 'students' ? 'students-admin' : t === 'alumni' ? 'alumni-admin' : t === 'achievements' ? 'achievements-admin' : t === 'events' ? 'events-admin' : t}`).style.display = 'none';
+  });
+  document.getElementById(`tab-${tab === 'students' ? 'students-admin' : tab === 'alumni' ? 'alumni-admin' : tab === 'achievements' ? 'achievements-admin' : tab === 'events' ? 'events-admin' : tab}`).style.display = 'block';
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'overview')      loadAdminOverview();
+  if (tab === 'students')      loadAdminStudents();
+  if (tab === 'alumni')        loadAdminAlumni();
+  if (tab === 'achievements')  loadAdminAchievements();
+  if (tab === 'events')        loadAdminEvents();
+}
+function loadAdminOverview() {
+  // Fetch counts
+  Promise.all([
+    fetch(`${API}/students`).then(r=>r.json()),
+    fetch(`${API}/alumni`).then(r=>r.json()),
+    fetch(`${API}/events`).then(r=>r.json()),
+    fetch(`${API}/achievements`).then(r=>r.json()),
+  ]).then(([s, a, e, ach]) => {
+    allStudents = s.success ? s.data : [];
+    allAlumni = a.success ? a.data : [];
+    allEvents = e.success ? e.data : [];
+    allAchievements = ach.success ? ach.data : [];
+    animateNum('ds-members', allStudents.length);
+    animateNum('ds-alumni', allAlumni.length);
+    animateNum('ds-events', allEvents.length);
+    animateNum('ds-achievements', allAchievements.length);
+  }).catch(err => console.error('Error loading admin overview:', err));
+}
+function loadAdminStudents() {
+  fetch(`${API}/students`)
+    .then(r => r.json())
+    .then(data => {
+      allStudents = data.success ? data.data : [];
+      document.getElementById('admin-students-tbody').innerHTML = allStudents.map(s => `
+        <tr>
+          <td><strong style="color:#fff;">${s.name}</strong></td>
+          <td>${s.roll_no}</td><td>${s.department}</td><td>${s.year}</td>
+          <td><span class="pill pill-gold">${s.role}</span></td>
+          <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.skills}</td>
+          <td style="display:flex;gap:.4rem;">
+            <button class="btn btn-glass btn-sm" onclick="openModal('student',${s.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-glass btn-sm" onclick="deleteRecord('student',${s.id})"><i class="fa-solid fa-trash" style="color:#e74c3c;"></i></button>
+          </td>
+        </tr>`).join('');
+    })
+    .catch(err => console.error('Error loading admin students:', err));
+}
+function loadAdminAlumni() {
+  fetch(`${API}/alumni`)
+    .then(r => r.json())
+    .then(data => {
+      allAlumni = data.success ? data.data : [];
+      document.getElementById('admin-alumni-tbody').innerHTML = allAlumni.map(a => `
+        <tr>
+          <td><strong style="color:#fff;">${a.name}</strong></td>
+          <td>${a.department}</td><td>${a.graduation_year}</td>
+          <td>${a.current_position || '—'}</td><td>${a.company || '—'}</td>
+          <td style="display:flex;gap:.4rem;">
+            <button class="btn btn-glass btn-sm" onclick="openModal('alumni',${a.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-glass btn-sm" onclick="deleteRecord('alumni',${a.id})"><i class="fa-solid fa-trash" style="color:#e74c3c;"></i></button>
+          </td>
+        </tr>`).join('');
+    })
+    .catch(err => console.error('Error loading admin alumni:', err));
+}
+function loadAdminAchievements() {
+  fetch(`${API}/achievements`)
+    .then(r => r.json())
+    .then(data => {
+      allAchievements = data.success ? data.data : [];
+      document.getElementById('admin-achievements-tbody').innerHTML = allAchievements.map(a => `
+        <tr>
+          <td><strong style="color:#fff;">${a.title}</strong></td>
+          <td>${a.year}</td><td>${statusPillCategory(a.category)}</td>
+          <td>${a.winner_name}</td>
+          <td style="display:flex;gap:.4rem;">
+            <button class="btn btn-glass btn-sm" onclick="openModal('achievement',${a.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-glass btn-sm" onclick="deleteRecord('achievement',${a.id})"><i class="fa-solid fa-trash" style="color:#e74c3c;"></i></button>
+          </td>
+        </tr>`).join('');
+    })
+    .catch(err => console.error('Error loading admin achievements:', err));
+}
+function loadAdminEvents() {
+  fetch(`${API}/events`)
+    .then(r => r.json())
+    .then(data => {
+      allEvents = data.success ? data.data : [];
+      document.getElementById('admin-events-tbody').innerHTML = allEvents.map(e => `
+        <tr>
+          <td><strong style="color:#fff;">${e.event_name}</strong></td>
+          <td>${fmt(e.event_date)}</td><td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.venue}</td>
+          <td>${catPill(e.category)}</td><td>${statusPill(e.status)}</td>
+          <td style="display:flex;gap:.4rem;">
+            <button class="btn btn-glass btn-sm" onclick="openModal('event',${e.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-glass btn-sm" onclick="deleteRecord('event',${e.id})"><i class="fa-solid fa-trash" style="color:#e74c3c;"></i></button>
+          </td>
+        </tr>`).join('');
+    })
+    .catch(err => console.error('Error loading admin events:', err));
+}
+
+/* ── MODALS ────────────────────────────────────────── */
+function openModal(type, id) {
+  const overlay = document.getElementById(`modal-${type}`);
+  overlay.classList.add('open');
+  const isEdit = !!id;
+
+  if (type === 'student') {
+    document.getElementById('modal-student-title').textContent = isEdit ? 'Edit Student' : 'Add Student';
+    const d = allStudents.find(s=>s.id===id);
+    document.getElementById('s-id').value    = d?.id || '';
+    document.getElementById('s-name').value  = d?.name || '';
+    document.getElementById('s-roll').value  = d?.roll_no || '';
+    document.getElementById('s-dept').value  = d?.department || 'Computer Engineering';
+    document.getElementById('s-year').value  = d?.year || 'FY';
+    document.getElementById('s-role').value  = d?.role || 'Core Member';
+    document.getElementById('s-email').value = d?.email || '';
+    document.getElementById('s-skills').value= d?.skills || '';
+  } else if (type === 'alumni') {
+    document.getElementById('modal-alumni-title').textContent = isEdit ? 'Edit Alumni' : 'Add Alumni';
+    const d = allAlumni.find(a=>a.id===id);
+    document.getElementById('al-id').value           = d?.id || '';
+    document.getElementById('al-name').value         = d?.name || '';
+    document.getElementById('al-roll').value         = d?.roll_no || '';
+    document.getElementById('al-dept').value         = d?.department || '';
+    document.getElementById('al-year').value         = d?.graduation_year || '';
+    document.getElementById('al-position').value     = d?.current_position || '';
+    document.getElementById('al-company').value      = d?.company || '';
+    document.getElementById('al-achievements').value = d?.achievements || '';
+  } else if (type === 'achievement') {
+    document.getElementById('modal-achievement-title').textContent = isEdit ? 'Edit Achievement' : 'Add Achievement';
+    const d = allAchievements.find(a=>a.id===id);
+    document.getElementById('ac-id').value       = d?.id || '';
+    document.getElementById('ac-title').value    = d?.title || '';
+    document.getElementById('ac-year').value     = d?.year || new Date().getFullYear();
+    document.getElementById('ac-category').value = d?.category || 'Individual';
+    document.getElementById('ac-winner').value   = d?.winner_name || '';
+    document.getElementById('ac-desc').value     = d?.description || '';
+  } else if (type === 'event') {
+    document.getElementById('modal-event-title').textContent = isEdit ? 'Edit Event' : 'Add Event';
+    const d = allEvents.find(e=>e.id===id);
+    document.getElementById('ev-id').value          = d?.id || '';
+    document.getElementById('ev-name').value        = d?.event_name || '';
+    document.getElementById('ev-date').value        = d?.event_date?.split('T')[0] || '';
+    document.getElementById('ev-status').value      = d?.status || 'Upcoming';
+    document.getElementById('ev-category').value    = d?.category || 'Cultural';
+    document.getElementById('ev-count').value       = d?.participant_count || 0;
+    document.getElementById('ev-venue').value       = d?.venue || '';
+    document.getElementById('ev-coord').value       = d?.coordinator || '';
+    document.getElementById('ev-description').value = d?.description || '';
+  }
+}
+function closeModal(type) {
+  document.getElementById(`modal-${type}`).classList.remove('open');
+}
+
+/* ── CRUD SAVES ───────────────────────────────────── */
+let nextId = 100;
+function saveStudent() {
+  const id = document.getElementById('s-id').value;
+  const obj = {
+    name:       document.getElementById('s-name').value,
+    roll_no:    document.getElementById('s-roll').value,
+    department: document.getElementById('s-dept').value,
+    year:       document.getElementById('s-year').value,
+    role:       document.getElementById('s-role').value,
+    email:      document.getElementById('s-email').value,
+    skills:     document.getElementById('s-skills').value,
+    phone:      ''
+  };
+  const method = id ? 'PUT' : 'POST';
+  const url = id ? `${API}/students/${id}` : `${API}/students`;
+  fetch(url, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(obj)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      closeModal('student');
+      loadAdminStudents();
+      loadAdminOverview();
+    } else {
+      alert('Error saving student: ' + (data.message || 'Unknown error'));
+    }
+  })
+  .catch(err => {
+    console.error('Save student error:', err);
+    alert('Error saving student');
+  });
+}
+function saveAlumni() {
+  const id = document.getElementById('al-id').value;
+  const obj = {
+    name:             document.getElementById('al-name').value,
+    roll_no:          document.getElementById('al-roll').value,
+    department:       document.getElementById('al-dept').value,
+    graduation_year:  +document.getElementById('al-year').value,
+    current_position: document.getElementById('al-position').value,
+    company:          document.getElementById('al-company').value,
+    achievements:     document.getElementById('al-achievements').value,
+  };
+  const method = id ? 'PUT' : 'POST';
+  const url = id ? `${API}/alumni/${id}` : `${API}/alumni`;
+  fetch(url, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(obj)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      closeModal('alumni');
+      loadAdminAlumni();
+      loadAdminOverview();
+    } else {
+      alert('Error saving alumni: ' + (data.message || 'Unknown error'));
+    }
+  })
+  .catch(err => {
+    console.error('Save alumni error:', err);
+    alert('Error saving alumni');
+  });
+}
+function saveAchievement() {
+  const id = document.getElementById('ac-id').value;
+  const obj = {
+    title:       document.getElementById('ac-title').value,
+    year:        +document.getElementById('ac-year').value,
+    category:    document.getElementById('ac-category').value,
+    winner_name: document.getElementById('ac-winner').value,
+    description: document.getElementById('ac-desc').value,
+  };
+  const method = id ? 'PUT' : 'POST';
+  const url = id ? `${API}/achievements/${id}` : `${API}/achievements`;
+  fetch(url, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(obj)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      closeModal('achievement');
+      loadAdminAchievements();
+      loadAdminOverview();
+    } else {
+      alert('Error saving achievement: ' + (data.message || 'Unknown error'));
+    }
+  })
+  .catch(err => {
+    console.error('Save achievement error:', err);
+    alert('Error saving achievement');
+  });
+}
+function saveEvent() {
+  const id = document.getElementById('ev-id').value;
+  const obj = {
+    event_name:       document.getElementById('ev-name').value,
+    event_date:       document.getElementById('ev-date').value,
+    status:           document.getElementById('ev-status').value,
+    category:         document.getElementById('ev-category').value,
+    participant_count:+document.getElementById('ev-count').value,
+    venue:            document.getElementById('ev-venue').value,
+    coordinator:      document.getElementById('ev-coord').value,
+    description:      document.getElementById('ev-description').value,
+  };
+  const method = id ? 'PUT' : 'POST';
+  const url = id ? `${API}/events/${id}` : `${API}/events`;
+  fetch(url, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(obj)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      closeModal('event');
+      loadAdminEvents();
+      loadAdminOverview();
+    } else {
+      alert('Error saving event: ' + (data.message || 'Unknown error'));
+    }
+  })
+  .catch(err => {
+    console.error('Save event error:', err);
+    alert('Error saving event');
+  });
+}
+function deleteRecord(type, id) {
+  if (!confirm('Delete this record?')) return;
+  const url = `${API}/${type === 'student' ? 'students' : type === 'alumni' ? 'alumni' : type === 'achievement' ? 'achievements' : 'events'}/${id}`;
+  fetch(url, {
+    method: 'DELETE',
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      if (type==='student')     loadAdminStudents();
+      if (type==='alumni')      loadAdminAlumni();
+      if (type==='achievement') loadAdminAchievements();
+      if (type==='event')       loadAdminEvents();
+      loadAdminOverview();
+    } else {
+      alert('Error deleting record: ' + (data.message || 'Unknown error'));
+    }
+  })
+  .catch(err => {
+    console.error('Delete error:', err);
+    alert('Error deleting record');
+  });
+}
+
+/* ── HELPERS ──────────────────────────────────────── */
+function fmt(d) { return d ? new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''; }
+function statusPill(s) {
+  if (s==='Upcoming')  return `<span class="pill pill-green">${s}</span>`;
+  if (s==='Completed') return `<span class="pill pill-blue">${s}</span>`;
+  return `<span class="pill">${s}</span>`;
+}
+function catPill(c) {
+  const m={Exhibition:'pill-gold',Workshop:'pill-purple',Cultural:'pill-blue',Competition:'pill-red',Fest:'pill-green'};
+  return `<span class="pill ${m[c]||'pill-gold'}">${c}</span>`;
+}
+function statusPillCategory(c) {
+  const m={Individual:'pill-gold',Club:'pill-teal',Team:'pill-purple'};
+  return `<span class="pill ${m[c]||'pill-gold'}">${c}</span>`;
+}
+
+/* ── CLOSE MODAL ON OVERLAY CLICK ─────────────────── */
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+/* ── INIT ─────────────────────────────────────────── */
+loadHomeData();
+</script>
+</body>
+</html>
